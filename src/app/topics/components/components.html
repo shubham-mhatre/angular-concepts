@@ -1,0 +1,204 @@
+<div class="topic-container">
+
+
+    <!-- Page heading -->
+    <div class="topic-header">
+        <div class="topic-category">ANGULAR FUNDAMENTALS</div>
+        <h1>Angular Components</h1>
+        <p>
+            Learn how Angular components work and how they form
+            the building blocks of an Angular application.
+        </p>
+    </div>
+
+
+    <!-- Introduction -->
+    <section class="topic-section">
+        <h2>1. What is a Component?</h2>
+
+
+        <p>
+            A component is the fundamental building block of an Angular
+            application. It controls a part of the user interface (UI).
+        </p>
+
+        <p>
+            Every component contains a TypeScript class that defines its
+            behavior and data, an HTML template that defines its view,
+            and styles that control its appearance.
+        </p>
+
+        <div class="info-card">
+            <strong>Remember</strong>
+            <p>
+                An Angular application is built by combining multiple
+                components to create a complete user interface.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- Component structure -->
+
+
+    <section class="topic-section">
+        <h2>2. Component Structure</h2>
+
+
+        <p>
+            An Angular component consists of three main parts:
+        </p>
+
+        <div class="concept-grid">
+
+            <div class="concept-card">
+                <div class="concept-icon">TS</div>
+                <h3>TypeScript Class</h3>
+                <p>
+                    Defines component data, properties, methods and behavior.
+                </p>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-icon">HTML</div>
+                <h3>Template</h3>
+                <p>
+                    Defines the HTML structure displayed to the user.
+                </p>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-icon">CSS</div>
+                <h3>Styles</h3>
+                <p>
+                    Defines the visual appearance of the component.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Component decorator -->
+
+
+    <section class="topic-section">
+        <h2>3. @Component Decorator</h2>
+
+
+        <p>
+            Angular uses the <code>@Component</code> decorator to
+            identify a TypeScript class as an Angular component.
+        </p>
+
+        <p>Important properties of the decorator:</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>selector</code></td>
+                        <td>Defines the HTML tag used to display the component.</td>
+                    </tr>
+                    <tr>
+                        <td><code>standalone</code></td>
+                        <td>Indicates that the component is standalone.</td>
+                    </tr>
+                    <tr>
+                        <td><code>imports</code></td>
+                        <td>Declares dependencies used by the component template.</td>
+                    </tr>
+                    <tr>
+                        <td><code>templateUrl</code></td>
+                        <td>Specifies the external HTML template file.</td>
+                    </tr>
+                    <tr>
+                        <td><code>styleUrl</code></td>
+                        <td>Specifies the component stylesheet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+
+    <!-- Example -->
+
+
+    <section class="topic-section">
+        <h2>4. Creating a Component</h2>
+
+
+        <p>
+            Let's create a simple User Profile component.
+        </p>
+
+        <h3>TypeScript</h3>
+
+        <pre class="code-block"><code>{{ componentExample }}</code></pre>
+
+        <h3>Using the Component</h3>
+
+        <p>
+            The selector <code>app-user-profile</code> allows us to
+            use this component inside another component's template.
+        </p>
+
+        <pre class="code-block"><code>{{ usageExample }}</code></pre>
+
+    </section>
+
+
+    <!-- Output -->
+
+
+    <section class="topic-section">
+        <h2>5. Component Output</h2>
+
+
+        <p>
+            This is an example of how the User Profile component
+            would appear when rendered.
+        </p>
+
+        <div class="preview-card">
+            <div class="preview-avatar">S</div>
+            <div>
+                <h3>Shubham Mhatre</h3>
+                <p>Java full-stack developer</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- CLI -->
+
+
+    <section class="topic-section">
+        <h2>6. Generating a Component Using Angular CLI</h2>
+
+
+        <p>
+            Angular CLI provides a command to generate a new component.
+        </p>
+
+        <pre class="code-block"><code>ng generate component user-profile</code></pre>
+
+        <p>Short form:</p>
+
+        <pre class="code-block"><code>ng g c user-profile</code></pre>
+
+    </section>
+
+
+</div>

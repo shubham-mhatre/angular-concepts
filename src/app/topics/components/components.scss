@@ -1,0 +1,217 @@
+:host {
+    display: block;
+}
+
+
+.topic-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    color: #334155;
+
+    .topic-header {
+        padding-bottom: 25px;
+        border-bottom: 1px solid #e2e8f0;
+
+        .topic-category {
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #172033;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        p {
+            margin: 12px 0 0;
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+    }
+
+    .topic-section {
+        padding: 25px 0;
+        border-bottom: 1px solid #e2e8f0;
+
+        h2 {
+            margin: 0 0 16px;
+            color: #172033;
+            font-size: 20px;
+            font-weight: 650;
+        }
+
+        h3 {
+            margin: 20px 0 12px;
+            color: #334155;
+            font-size: 15px;
+        }
+
+        p {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 10px 0;
+        }
+
+        code {
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+        }
+    }
+
+    .info-card {
+        margin-top: 18px;
+        padding: 18px;
+        background: #eff6ff;
+        border-left: 4px solid #3b82f6;
+        border-radius: 6px;
+
+        strong {
+            color: #1e40af;
+            font-size: 14px;
+        }
+
+        p {
+            margin-bottom: 0;
+            color: #334155;
+        }
+    }
+
+    .concept-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+    }
+
+    .concept-card {
+        padding: 20px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+
+        .concept-icon {
+            display: inline-grid;
+            min-width: 38px;
+            height: 36px;
+            padding: 0 6px;
+            place-items: center;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        h3 {
+            margin: 14px 0 8px;
+        }
+
+        p {
+            margin: 0;
+            font-size: 13px;
+        }
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+        font-size: 13px;
+
+        th,
+        td {
+            padding: 13px 15px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        td {
+            color: #475569;
+        }
+    }
+
+    .code-block {
+        padding: 18px;
+        margin: 12px 0;
+        overflow-x: auto;
+        border-radius: 8px;
+        background: #172033;
+        color: #e2e8f0;
+        font-size: 13px;
+        line-height: 1.7;
+        white-space: pre;
+
+        code {
+            padding: 0;
+            background: transparent;
+            color: inherit;
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: inherit;
+        }
+    }
+
+    .preview-card {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        max-width: 350px;
+        padding: 18px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+
+        .preview-avatar {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        h3 {
+            margin: 0 0 4px;
+        }
+
+        p {
+            margin: 0;
+            font-size: 12px;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .topic-container {
+        .concept-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .topic-header h1 {
+            font-size: 25px;
+        }
+    }
+}
