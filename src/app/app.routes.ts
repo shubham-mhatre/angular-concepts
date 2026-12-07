@@ -10,10 +10,16 @@ export const routes: Routes = [
                 .then(m => m.ComponentsComponent)
     },
     {
-        path:'templates',
+        path: 'templates',
         loadComponent: () =>
             import('./topics/templates/templates')
-            .then(m => m.TemplatesComponent)
-        
+                .then(m => m.TemplatesComponent)
+
+    },
+    {
+        path: 'interpolation',
+        loadComponent: () =>
+            import('./topics/data-binding/interpolation/interpolation')
+                .then(m => m.InterpolationComponent)
     }
 ];

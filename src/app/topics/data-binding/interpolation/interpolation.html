@@ -1,0 +1,300 @@
+<div class="topic-container">
+
+    <!-- Page Header -->
+    <div class="topic-header">
+        <div class="topic-category">DATA BINDING</div>
+        <h1>Interpolation</h1>
+        <p>
+            Learn how to display component data and evaluate expressions
+            inside Angular templates using interpolation.
+        </p>
+    </div>
+
+    <!-- Introduction -->
+    <section class="topic-section">
+        <h2>1. What is Interpolation?</h2>
+
+        <p>
+            Interpolation is a one-way data binding technique in Angular
+            that allows us to display component properties and expression
+            results in an HTML template.
+        </p>
+
+        <p>
+            It transfers data from the component class to the template
+            and displays the resulting value as text.
+        </p>
+
+        <div class="info-card">
+            <strong>Remember</strong>
+            <p>
+                Interpolation is used to display dynamic text in an Angular
+                template. When the component property changes, Angular
+                updates the displayed value during change detection.
+            </p>
+        </div>
+    </section>
+
+    <!-- Syntax -->
+    <section class="topic-section">
+        <h2>2. Interpolation Syntax</h2>
+
+        <p>
+            Angular interpolation uses double curly braces.
+        </p>
+
+        <div class="syntax-card">
+            <span class="syntax-label">SYNTAX</span>
+            <div class="syntax-value" ngNonBindable>
+                {{ expression }}
+            </div>
+        </div>
+
+        <p>
+            Angular evaluates the expression inside the curly braces
+            and displays its result as text.
+        </p>
+
+        <h3>Example</h3>
+
+        <pre class="code-block"><code>{{ basicExample }}
+
+{{ basicTemplateExample }}</code></pre>
+
+        <div class="example-card">
+            <span class="example-label">OUTPUT</span>
+            <h2>{{ title }}</h2>
+        </div>
+    </section>
+
+    <!-- Component Properties -->
+    <section class="topic-section">
+        <h2>3. Displaying Component Properties</h2>
+
+        <p>
+            We can use interpolation to display properties declared
+            inside the component class.
+        </p>
+
+        <h3>Component properties</h3>
+
+        <pre class="code-block"><code>userName = 'John';
+role = 'Angular Developer';
+age = 28;</code></pre>
+
+        <h3>Template</h3>
+
+        <pre class="code-block" ngNonBindable><code>&lt;h2&gt;{{ userName }}&lt;/h2&gt;
+&lt;p&gt;{{ role }}&lt;/p&gt;
+&lt;p&gt;{{ age }}&lt;/p&gt;</code></pre>
+
+        <h3>Live Output</h3>
+
+        <div class="example-card">
+            <span class="example-label">USER PROFILE</span>
+            <h2>{{ userName }}</h2>
+            <p>Role: {{ role }}</p>
+            <p>Age: {{ age }}</p>
+        </div>
+    </section>
+
+    <!-- Expressions -->
+    <section class="topic-section">
+        <h2>4. Using Expressions in Interpolation</h2>
+
+        <p>
+            Interpolation supports template expressions. We can perform
+            calculations, concatenate strings and evaluate expressions.
+        </p>
+
+        <h3>Examples</h3>
+
+        <pre class="code-block"><code>{{ expressionExample }}</code></pre>
+
+        <h3>Live Output</h3>
+
+        <div class="example-card output-list">
+            <div>
+                <span>10 + 20</span>
+                <strong>{{ 10 + 20 }}</strong>
+            </div>
+            <div>
+                <span>Price × Quantity</span>
+                <strong>₹{{ price * quantity }}</strong>
+            </div>
+            <div>
+                <span>First Name + Last Name</span>
+                <strong>{{ firstName + ' ' + lastName }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Method Calls -->
+    <section class="topic-section">
+        <h2>5. Calling Component Methods</h2>
+
+        <p>
+            We can also call component methods from an interpolation
+            expression and display their return values.
+        </p>
+
+        <h3>Component TypeScript</h3>
+
+        <pre class="code-block"><code>getWelcomeMessage(): string &#123;
+  return `Welcome, $&#123;this.userName&#125;!`;
+&#125;</code></pre>
+
+        <h3>Template</h3>
+
+        <pre class="code-block"><code>{{ methodExample }}</code></pre>
+
+        <h3>Live Output</h3>
+
+        <div class="example-card">
+            <span class="example-label">OUTPUT</span>
+            <h2>{{ getWelcomeMessage() }}</h2>
+        </div>
+
+        <div class="info-card">
+            <strong>Best Practice</strong>
+            <p>
+                Methods called from templates may execute during change
+                detection. Avoid expensive calculations and methods
+                with side effects in interpolation expressions.
+            </p>
+        </div>
+    </section>
+
+    <!-- String and Number -->
+    <section class="topic-section">
+        <h2>6. String and Number Interpolation</h2>
+
+        <p>
+            Interpolation can display string values, numbers and
+            the results of mathematical expressions.
+        </p>
+
+        <div class="concept-grid">
+            <div class="concept-card">
+                <span class="concept-icon">STR</span>
+                <h3>String</h3>
+                <p>Displays text values.</p>
+                <div class="concept-output">{{ userName }}</div>
+            </div>
+
+            <div class="concept-card">
+                <span class="concept-icon">NUM</span>
+                <h3>Number</h3>
+                <p>Displays numeric values.</p>
+                <div class="concept-output">{{ age }}</div>
+            </div>
+
+            <div class="concept-card">
+                <span class="concept-icon">EXP</span>
+                <h3>Expression</h3>
+                <p>Displays evaluated results.</p>
+                <div class="concept-output">{{ price * quantity }}</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Null and Undefined -->
+    <section class="topic-section">
+        <h2>7. Null and Undefined Values</h2>
+
+        <p>
+            When an interpolation expression evaluates to null or
+            undefined, Angular displays an empty string.
+        </p>
+
+        <pre class="code-block"><code>{{ nullExample }}</code></pre>
+
+        <h3>Live Output</h3>
+
+        <div class="example-card">
+            <p>Null value: [{{ emptyValue }}]</p>
+            <p>Undefined value: [{{ undefinedValue }}]</p>
+        </div>
+
+        <p>
+            The square brackets in the output make it easier to see
+            that the interpolated values are empty.
+        </p>
+    </section>
+
+    <!-- Limitations -->
+    <section class="topic-section">
+        <h2>8. Interpolation Limitations</h2>
+
+        <p>
+            Interpolation converts an expression result into text.
+            It is not suitable for assigning non-string values to
+            element properties.
+        </p>
+
+        <pre class="code-block"><code>{{ interpolationLimitExample }}</code></pre>
+
+        <div class="info-card">
+            <strong>Important distinction</strong>
+            <p>
+                Use interpolation when you want to display text.
+                Use property binding when you want to bind values to
+                element properties, such as disabled, checked or src.
+            </p>
+        </div>
+    </section>
+
+    <!-- Interpolation vs Property Binding -->
+    <section class="topic-section">
+        <h2>9. Interpolation vs Property Binding</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Interpolation</th>
+                        <th>Property Binding</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&#123;&#123; title &#125;&#125;</code></td>
+                        <td><code>[value]="title"</code></td>
+                    </tr>
+                    <tr>
+                        <td>Displays expression results as text.</td>
+                        <td>Sets an element or component property.</td>
+                    </tr>
+                    <tr>
+                        <td>Converts the result to a string.</td>
+                        <td>Preserves the bound value's type.</td>
+                    </tr>
+                    <tr>
+                        <td>Commonly used for displaying text.</td>
+                        <td>Used for dynamic element properties.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            We will explore Property Binding in the next topic.
+        </p>
+    </section>
+
+    <!-- Summary -->
+    <section class="topic-section">
+        <h2>10. Summary</h2>
+
+        <ul class="summary-list">
+            <li>Interpolation is a one-way data binding technique.</li>
+            <li>It uses double curly braces to evaluate expressions.</li>
+            <li>It displays component properties as text.</li>
+            <li>It supports calculations and string concatenation.</li>
+            <li>Component methods can be called from interpolation.</li>
+            <li>Null and undefined values display as empty strings.</li>
+            <li>Property Binding is used when binding element properties.</li>
+        </ul>
+    </section>
+
+</div>
