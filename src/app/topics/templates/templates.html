@@ -1,0 +1,286 @@
+<div class="topic-container">
+
+    <!-- Page Header -->
+    <div class="topic-header">
+        <div class="topic-category">ANGULAR FUNDAMENTALS</div>
+        <h1>Angular Templates</h1>
+        <p>
+            Understand how Angular templates define the user interface
+            and how template syntax makes HTML dynamic and interactive.
+        </p>
+    </div>
+
+    <!-- Introduction -->
+    <section class="topic-section">
+        <h2>1. What is an Angular Template?</h2>
+
+        <p>
+            An Angular template is an HTML-based view that tells Angular
+            what should be displayed on the screen.
+        </p>
+
+        <p>
+            Templates can contain normal HTML elements, Angular
+            interpolation, property bindings, event bindings,
+            directives and control flow blocks.
+        </p>
+
+        <div class="info-card">
+            <strong>Remember</strong>
+            <p>
+                Every Angular component has a template that defines
+                its view. A template can be written directly inside
+                the component or stored in a separate HTML file.
+            </p>
+        </div>
+    </section>
+
+    <!-- Inline Template -->
+    <section class="topic-section">
+        <h2>2. Inline Template</h2>
+
+        <p>
+            An inline template is written directly inside the
+            component decorator using the <code>template</code> property.
+        </p>
+
+        <pre class="code-block"><code>{{ inlineTemplateExample }}</code></pre>
+
+        <div class="example-card">
+            <span class="example-label">OUTPUT</span>
+            <h2>Hello Angular</h2>
+        </div>
+
+        <p>
+            Inline templates are useful when the template is small
+            and contains only a few lines of HTML.
+        </p>
+    </section>
+
+    <!-- External Template -->
+    <section class="topic-section">
+        <h2>3. External Template</h2>
+
+        <p>
+            An external template is maintained in a separate HTML file.
+            The <code>templateUrl</code> property connects the component
+            to that file.
+        </p>
+
+        <h3>Component TypeScript</h3>
+
+        <pre class="code-block"><code>{{ externalTemplateExample }}</code></pre>
+
+        <h3>example.html</h3>
+
+        <pre class="code-block"><code>&lt;h1&gt;Hello Angular&lt;/h1&gt;
+&lt;p&gt;This is an external template.&lt;/p&gt;</code></pre>
+
+        <div class="info-card">
+            <strong>Which approach should we use?</strong>
+            <p>
+                External templates are generally preferable for larger
+                views because they keep HTML separate from TypeScript
+                and make the component easier to maintain.
+            </p>
+        </div>
+    </section>
+
+    <!-- Template Syntax -->
+    <section class="topic-section">
+        <h2>4. Angular Template Syntax</h2>
+
+        <p>
+            Angular extends HTML with special syntax that allows
+            templates to work with component data and behavior.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Syntax</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Interpolation</td>
+                        <td>Displays component values</td>
+                        <td><code>{{ '{{ title }}' }}</code></td>
+                    </tr>
+                    <tr>
+                        <td>Property Binding</td>
+                        <td>Sets element properties</td>
+                        <td><code>[disabled]="isDisabled"</code></td>
+                    </tr>
+                    <tr>
+                        <td>Event Binding</td>
+                        <td>Handles user events</td>
+                        <td><code>(click)="save()"</code></td>
+                    </tr>
+                    <tr>
+                        <td>Two-way Binding</td>
+                        <td>Synchronizes values</td>
+                        <td><code>[(ngModel)]="name"</code></td>
+                    </tr>
+                    <tr>
+                        <td>Control Flow</td>
+                        <td>Conditional and repeated rendering</td>
+                        <td><code> &#64;if (condition)</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            We will study each binding type in detail in the
+            Data Binding topic.
+        </p>
+    </section>
+
+    <!-- Expressions -->
+    <section class="topic-section">
+        <h2>5. Template Expressions</h2>
+
+        <p>
+            Angular template expressions are used to evaluate values
+            from the component class and display them in the template.
+        </p>
+
+        <h3>Example</h3>
+
+        <pre class="code-block"><code>{{ interpolationExample }}</code></pre>
+
+        <div class="example-card">
+            <span class="example-label">OUTPUT</span>
+            <h2>{{ demoTitle }}</h2>
+        </div>
+
+        <p>
+            Angular evaluates the expression using the component
+            instance associated with the template.
+        </p>
+    </section>
+
+    <!-- Conditional Rendering -->
+    <section class="topic-section">
+        <h2>6. Conditional Rendering</h2>
+
+        <p>
+            Angular provides built-in control flow syntax to conditionally
+            display template content.
+        </p>
+
+        <h3>&#64;if and &#64;else</h3>
+
+        <pre class="code-block"><code>{{ conditionalExample }}</code></pre>
+
+        <p>
+            The <code>&#64;if</code> block displays content when its
+            condition is true. Otherwise, the <code>&#64;else</code>
+            block is displayed.
+        </p>
+    </section>
+
+    <!-- List Rendering -->
+    <section class="topic-section">
+        <h2>7. Rendering Lists Using &#64;for</h2>
+
+        <p>
+            Angular's <code>&#64;for</code> block is used to iterate
+            over a collection and render repeated elements.
+        </p>
+
+        <pre class="code-block"><code>{{ loopExample }}</code></pre>
+
+        <h3>Example Output</h3>
+
+        <div class="product-list">
+            @for (product of demoProducts; track product.id) {
+            <div class="product-item">
+                <span>{{ product.name }}</span>
+                <strong>₹{{ product.price }}</strong>
+            </div>
+            } @empty {
+            <p>No products found.</p>
+            }
+        </div>
+
+        <p>
+            The <code>track</code> expression helps Angular identify
+            list items and update the DOM efficiently.
+        </p>
+    </section>
+
+    <!-- Template Reference -->
+    <section class="topic-section">
+        <h2>8. Template Reference Variables</h2>
+
+        <p>
+            A template reference variable provides a way to refer
+            to an element, component or directive within a template.
+        </p>
+
+        <pre class="code-block"><code>{{ templateReferenceExample }}</code></pre>
+
+        <p>
+            In this example, <code>#usernameInput</code> creates
+            a reference to the input element.
+        </p>
+    </section>
+
+    <!-- ng-template -->
+    <section class="topic-section">
+        <h2>9. ng-template</h2>
+
+        <p>
+            <code>ng-template</code> defines a template fragment
+            that Angular does not render by default.
+        </p>
+
+        <pre class="code-block"><code>{{ ngTemplateExample }}</code></pre>
+
+        <div class="info-card">
+            <strong>Important</strong>
+            <p>
+                Defining an ng-template does not automatically display
+                its content. It must be instantiated, for example,
+                using NgTemplateOutlet or a structural directive.
+            </p>
+        </div>
+    </section>
+
+    <!-- ng-container -->
+    <section class="topic-section">
+        <h2>10. ng-container</h2>
+
+        <p>
+            <code>ng-container</code> is a logical grouping element
+            that does not create an additional DOM element.
+        </p>
+
+        <pre class="code-block"><code>{{ ngContainerExample }}</code></pre>
+
+        <p>
+            It is useful when grouping elements without introducing
+            unnecessary HTML wrappers.
+        </p>
+    </section>
+
+    <!-- Summary -->
+    <section class="topic-section">
+        <h2>11. Summary</h2>
+
+        <ul class="summary-list">
+            <li>Templates define the user interface of Angular components.</li>
+            <li>Templates can be inline or external.</li>
+            <li>Angular provides special template syntax for dynamic views.</li>
+            <li>&#64;if and &#64;for support conditional and repeated rendering.</li>
+            <li>Template reference variables refer to elements and directives.</li>
+            <li>ng-template and ng-container help organize template content.</li>
+        </ul>
+    </section>
+
+</div>
