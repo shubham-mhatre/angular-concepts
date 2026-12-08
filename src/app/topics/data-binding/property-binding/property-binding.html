@@ -1,1 +1,331 @@
-<p>property-binding works!</p>
+<div class="topic-container">
+
+    <!-- Page Header -->
+    <div class="topic-header">
+        <div class="topic-category">DATA BINDING</div>
+        <h1>Property Binding</h1>
+        <p>
+            Learn how to bind component properties to HTML element
+            properties and component inputs using Angular property binding.
+        </p>
+    </div>
+
+    <!-- Introduction -->
+    <section class="topic-section">
+        <h2>1. What is Property Binding?</h2>
+
+        <p>
+            Property Binding is a one-way data binding technique in Angular
+            that allows us to set the properties of HTML elements and
+            components using values from the component class.
+        </p>
+
+        <p>
+            It transfers data from the component class to the view.
+            Whenever the bound component property changes, Angular updates
+            the corresponding element property during change detection.
+        </p>
+
+        <div class="info-card">
+            <strong>Remember</strong>
+            <p>
+                Property Binding is useful when we want to dynamically
+                control an HTML element property, such as disabled,
+                value, checked, src or title.
+            </p>
+        </div>
+    </section>
+
+    <!-- Syntax -->
+    <section class="topic-section">
+        <h2>2. Property Binding Syntax</h2>
+
+        <p>
+            Property Binding uses square brackets around the target
+            property name.
+        </p>
+
+        <div class="syntax-card">
+            <span class="syntax-label">SYNTAX</span>
+            <div class="syntax-value" ngNonBindable>
+                [property]="expression"
+            </div>
+        </div>
+
+        <p>
+            The expression on the right side is evaluated by Angular,
+            and its value is assigned to the property on the left side.
+        </p>
+
+        <h3>Example</h3>
+
+        <pre class="code-block" ngNonBindable><code>&lt;button [disabled]="isButtonDisabled"&gt;
+    Submit
+&lt;/button&gt;</code></pre>
+
+        <p>
+            In this example, the button's disabled property is controlled
+            by the isButtonDisabled property in the component class.
+        </p>
+    </section>
+
+    <!-- Binding to HTML Properties -->
+    <section class="topic-section">
+        <h2>3. Binding to HTML Element Properties</h2>
+
+        <p>
+            We can bind component properties to different HTML element
+            properties such as value, title and disabled.
+        </p>
+
+        <h3>Component TypeScript</h3>
+
+        <pre class="code-block" ngNonBindable><code>inputValue = 'Learning Angular Property Binding';
+tooltipText = 'This is a tooltip using property binding';</code></pre>
+
+        <h3>Template</h3>
+
+        <pre class="code-block" ngNonBindable><code>&lt;input [value]="inputValue"&gt;
+
+&lt;button [title]="tooltipText"&gt;
+    Hover over me
+&lt;/button&gt;</code></pre>
+
+        <h3>Live Output</h3>
+
+        <div class="example-card">
+            <span class="example-label">INPUT PROPERTY</span>
+            <input
+                class="demo-input"
+                [value]="inputValue"
+                readonly
+            >
+
+            <span class="example-label">TITLE PROPERTY</span>
+            <button
+                class="demo-button"
+                [title]="tooltipText"
+            >
+                Hover over me
+            </button>
+        </div>
+    </section>
+
+    <!-- Boolean Properties -->
+    <section class="topic-section">
+        <h2>4. Binding Boolean Properties</h2>
+
+        <p>
+            Property Binding is commonly used with boolean properties
+            to control the state of HTML elements.
+        </p>
+
+        <h3>Component TypeScript</h3>
+
+        <pre class="code-block" ngNonBindable><code>isButtonDisabled = true;
+isChecked = true;</code></pre>
+
+        <h3>Template</h3>
+
+        <pre class="code-block" ngNonBindable><code>&lt;button [disabled]="isButtonDisabled"&gt;
+    Submit
+&lt;/button&gt;
+
+&lt;input type="checkbox" [checked]="isChecked"&gt;</code></pre>
+
+        <h3>Live Output</h3>
+
+        <div class="example-card">
+            <div class="demo-row">
+                <span>Disabled button:</span>
+                <button
+                    class="demo-button"
+                    [disabled]="isButtonDisabled"
+                >
+                    Submit
+                </button>
+            </div>
+
+            <div class="demo-row">
+                <span>Checked checkbox:</span>
+                <input
+                    type="checkbox"
+                    [checked]="isChecked"
+                    disabled
+                >
+            </div>
+        </div>
+
+        <div class="info-card">
+            <strong>Important</strong>
+            <p>
+                HTML boolean properties such as disabled and checked
+                accept true or false values. Property Binding lets
+                Angular control these states dynamically.
+            </p>
+        </div>
+    </section>
+
+    <!-- Component Property -->
+    <section class="topic-section">
+        <h2>5. Binding Component Properties</h2>
+
+        <p>
+            Property Binding is not limited to native HTML elements.
+            We can also bind values to input properties exposed by
+            child components.
+        </p>
+
+        <h3>Example</h3>
+
+        <pre class="code-block" ngNonBindable><code>&lt;app-user-profile [userName]="userName"&gt;
+&lt;/app-user-profile&gt;</code></pre>
+
+        <p>
+            Here, userName is passed from the parent component to an
+            input property of the child component.
+        </p>
+
+        <div class="info-card">
+            <strong>Note</strong>
+            <p>
+                The child component must declare the corresponding input
+                property. We will explore component inputs in the
+                Components topic.
+            </p>
+        </div>
+    </section>
+
+    <!-- Dynamic Values -->
+    <section class="topic-section">
+        <h2>6. Binding Different Data Types</h2>
+
+        <p>
+            Property Binding can pass different data types to element
+            properties, including strings, numbers, booleans and objects,
+            depending on the target property.
+        </p>
+
+        <div class="concept-grid">
+            <div class="concept-card">
+                <span class="concept-icon">STR</span>
+                <h3>String</h3>
+                <p>Bind text values to properties.</p>
+                <div class="concept-output">[value]="inputValue"</div>
+            </div>
+
+            <div class="concept-card">
+                <span class="concept-icon">BOOL</span>
+                <h3>Boolean</h3>
+                <p>Control element states.</p>
+                <div class="concept-output">[disabled]="true"</div>
+            </div>
+
+            <div class="concept-card">
+                <span class="concept-icon">NUM</span>
+                <h3>Number</h3>
+                <p>Bind numeric values to properties.</p>
+                <div class="concept-output">[tabIndex]="1"</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interpolation vs Property Binding -->
+    <section class="topic-section">
+        <h2>7. Interpolation vs Property Binding</h2>
+
+        <p>
+            Both techniques transfer data from a component to a template,
+            but they are used for different purposes.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Interpolation</th>
+                        <th>Property Binding</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code ngNonBindable>{{ title }}</code></td>
+                        <td><code ngNonBindable>[value]="title"</code></td>
+                    </tr>
+                    <tr>
+                        <td>Displays expression results as text.</td>
+                        <td>Sets an element or component property.</td>
+                    </tr>
+                    <tr>
+                        <td>Converts the result to a string.</td>
+                        <td>Preserves the bound value's type.</td>
+                    </tr>
+                    <tr>
+                        <td>Commonly used to display dynamic text.</td>
+                        <td>Used to control element properties.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Example</h3>
+
+        <pre class="code-block" ngNonBindable><code>&lt;!-- Interpolation --&gt;
+&lt;p&gt;{{ title }}&lt;/p&gt;
+
+&lt;!-- Property Binding --&gt;
+&lt;input [value]="title"&gt;</code></pre>
+
+        <p>
+            Use Interpolation to display text and Property Binding
+            to set element or component properties.
+        </p>
+    </section>
+
+    <!-- Property Binding vs Attribute Binding -->
+    <section class="topic-section">
+        <h2>8. Property Binding vs Attribute Binding</h2>
+
+        <p>
+            Property Binding sets a DOM property, whereas Attribute
+            Binding sets an HTML attribute.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <pre class="code-block" ngNonBindable><code>&lt;!-- Property Binding --&gt;
+&lt;button [disabled]="isButtonDisabled"&gt;
+    Submit
+&lt;/button&gt;
+
+&lt;!-- Attribute Binding --&gt;
+&lt;td [attr.colspan]="columnSpan"&gt;
+    Table Cell
+&lt;/td&gt;</code></pre>
+
+        <div class="info-card">
+            <strong>When to use Attribute Binding?</strong>
+            <p>
+                Use Attribute Binding when you need to set an HTML
+                attribute that does not have a corresponding DOM property,
+                such as colspan on a table cell or aria-label.
+            </p>
+        </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="topic-section">
+        <h2>9. Summary</h2>
+
+        <ul class="summary-list">
+            <li>Property Binding is a one-way data binding technique.</li>
+            <li>It transfers data from the component class to the view.</li>
+            <li>It uses square brackets around the target property.</li>
+            <li>It can bind strings, numbers and boolean values.</li>
+            <li>It can control HTML element properties such as disabled and checked.</li>
+            <li>It can pass values to child component input properties.</li>
+            <li>Attribute Binding is used to set HTML attributes.</li>
+        </ul>
+    </section>
+
+</div>

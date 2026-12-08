@@ -21,5 +21,11 @@ export const routes: Routes = [
         loadComponent: () =>
             import('./topics/data-binding/interpolation/interpolation')
                 .then(m => m.InterpolationComponent)
+    },
+    {
+        path: 'property-binding',
+        loadComponent: () =>
+            import('./topics/data-binding/property-binding/property-binding')
+                .then(m => m.PropertyBindingComponent)
     }
 ];
